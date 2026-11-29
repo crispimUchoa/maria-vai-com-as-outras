@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dwspj0i66mlfu"]
+
+[ext_resource type="Script" uid="uid://dybjj2e1bevbj" path="res://scenes/cutscenes/credits.gd" id="1_ckkgk"]
+[ext_resource type="Texture2D" uid="uid://nvu2fqqncsfh" path="res://assets/cutscenes/credits.jpg" id="1_uwpss"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l5ldj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_uwpss")
+}],
+"loop": 1,
+"name": &"credits",
+"speed": 5.0
+}]
+
+[node name="Credits" type="CanvasLayer" unique_id=807290905]
+script = ExtResource("1_ckkgk")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2050386590]
+position = Vector2(400, 300)
+sprite_frames = SubResource("SpriteFrames_l5ldj")
+animation = &"credits"

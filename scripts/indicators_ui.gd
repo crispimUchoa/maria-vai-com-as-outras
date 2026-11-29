@@ -7,7 +7,7 @@ extends Node2D
 func _ready() -> void:
 	GameManager.change_key_press_ui_request.connect(_on_change_key_press_ui)
 	GameManager.change_machado_ui_request.connect(_on_change_machado_ui)
-	if (InventoryManager.has_item("Machado")):
+	if (InventoryManager.has_item("machado")):
 		GameManager.set_machado_ui_visibility(true)
 
 func _on_change_key_press_ui(visible: bool):

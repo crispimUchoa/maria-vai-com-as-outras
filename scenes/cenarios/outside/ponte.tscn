@@ -198,6 +198,7 @@ scale = Vector2(3.28, 3.28)
 dialogs = Array[ExtResource("7_41ssh")]([SubResource("Resource_m1o2t"), SubResource("Resource_ofbop"), SubResource("Resource_kwgwp")])
 
 [node name="LobiPersegue" type="Node2D" parent="." unique_id=1689437159]
+visible = false
 y_sort_enabled = true
 position = Vector2(26, 6)
 script = ExtResource("2_5tiq0")
@@ -228,7 +229,7 @@ max_act = 13
 metadata/_custom_type_script = "uid://cd0ugccpnv6pd"
 
 [node name="lobisomem" parent="AGAtaqueLobi" unique_id=260588102 instance=ExtResource("12_tpn6o")]
-position = Vector2(399, 524)
+position = Vector2(499, 478)
 atacar_direto = true
 velocidade = 460.0
 
