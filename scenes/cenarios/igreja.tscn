@@ -228,7 +228,9 @@ auto_destroy = true
 [node name="AGPosInitimidação" type="Node2D" parent="." unique_id=1815755166]
 position = Vector2(457, 599)
 script = ExtResource("2_dxy02")
-min_act = 13
+min_act = 12
+max_act = 12
+appear_mode = false
 always_visible = true
 metadata/_custom_type_script = "uid://cd0ugccpnv6pd"
 

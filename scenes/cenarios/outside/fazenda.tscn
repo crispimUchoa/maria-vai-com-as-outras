@@ -606,13 +606,6 @@ tile_set = ExtResource("1_bs0kv")
 position = Vector2(494, 606)
 id_unico = "cercamatagal"
 
-[node name="GoToBar" parent="." unique_id=609231163 instance=ExtResource("2_65w6m")]
-modulate = Color(1, 1, 1, 0.11372549)
-position = Vector2(-1, 174)
-scale = Vector2(-0.9200003, 1.6)
-next_level_file = "uid://0milpouy7mk5"
-next_spawn_id = "SpawnFazenda"
-
 [node name="SpawnBar" type="Marker2D" parent="." unique_id=1957767687]
 position = Vector2(84.00001, 270)
 rotation = 3.1415927
@@ -784,11 +777,19 @@ needed_items = Dictionary[String, bool]({
 })
 metadata/_custom_type_script = "uid://cd0ugccpnv6pd"
 
-[node name="GoToNext2" parent="GoToMatagal" unique_id=1268431069 instance=ExtResource("2_65w6m")]
-position = Vector2(81.72044, 405.37637)
-rotation = 1.5707964
-scale = Vector2(1.0752689, 1.0752689)
-next_level_file = "uid://dmlvs77sglosl"
+[node name="ActGroup" type="Node2D" parent="." unique_id=1072017344]
+script = ExtResource("8_l4u76")
+min_act = 13
+max_act = 13
+appear_mode = false
+metadata/_custom_type_script = "uid://cd0ugccpnv6pd"
+
+[node name="GoToBar" parent="ActGroup" unique_id=609231163 instance=ExtResource("2_65w6m")]
+modulate = Color(1, 1, 1, 0.11372549)
+position = Vector2(-1, 174)
+rotation = 3.1415927
+scale = Vector2(0.9200003, -1.6)
+next_level_file = "uid://0milpouy7mk5"
 next_spawn_id = "SpawnFazenda"
 
 [connection signal="body_entered" from="AGConfrontoFinal/AtivaLobi/Area2D" to="AGConfrontoFinal/AtivaLobi" method="_on_area_2d_body_entered"]

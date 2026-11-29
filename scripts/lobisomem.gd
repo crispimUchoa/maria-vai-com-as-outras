@@ -8,6 +8,7 @@ class_name Lobisomem
 @export var atacar_direto: bool = false # true na hit-kill do bar
 @export var modo_confronto_final: bool = false
 @export var pontos_reposicionamento: Array[NodePath] = []
+@export_file("*.tscn") var cena_vitoria: String = "res://scenes/cutscenes/win.tscn"
 
 @export_group("Atributos de Combate")
 @export var vida_maxima: int = 3
@@ -322,6 +323,17 @@ func piscar_dano() -> void:
 		interpolar.tween_property(animated_sprite, "modulate", Color.WHITE, 0.1)
 
 func derrotar() -> void:
+	if esta_despistado:
+		return
+	esta_despistado = true
+	target_player = null
+	velocity = Vector2.ZERO
+	
+	if attack_area:
+		attack_area.set_deferred("monitoring", false)
+	if detection_area:
+		detection_area.set_deferred("monitoring", false)
+		
 	if modo_confronto_final:
 		get_tree().call_group("hud_combate", "ocultar_hud")
 		
@@ -329,7 +341,34 @@ func derrotar() -> void:
 		GameManager.registrar_objeto_destruido(id_unico)
 	
 	gerar_puffeffect()
+	visible = false 
+	
+	await get_tree().create_timer(1.0).timeout
+	
+	if modo_confronto_final:
+		await executar_cutscene_vitoria()
+		
 	queue_free()
+
+func executar_cutscene_vitoria() -> void:
+	SceneManager.cutscene_running = true
+	
+	DialogManager.start_talk([
+		DialogInfoModel.new('player', 'Acabou... A maldição do lobisomem finalmente teve fim.'),
+		DialogInfoModel.new('player', 'Agora toda a vila pode dormir em paz.')
+	])
+	
+	while DialogManager.is_open():
+		await get_tree().process_frame
+		
+	await get_tree().create_timer(0.6).timeout
+	SceneManager.cutscene_running = false
+	
+	# Opcional, avança o Ato ou muda para a cena de créditos
+	# ProgressManager.do_action(ProgressManager.Action.LOBO_DERROTADO)
+	if cena_vitoria != "":
+		MusicaDeFundo.stop()
+		get_tree().change_scene_to_file(cena_vitoria)
 
 func despistar() -> void:
 	if esta_despistado or capturou_player:

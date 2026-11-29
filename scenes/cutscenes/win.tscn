@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://c78wseefa2pgb"]
+
+[ext_resource type="Texture2D" uid="uid://ckp15hrwuqyjs" path="res://assets/cutscenes/win.jpg" id="1_epfmt"]
+[ext_resource type="Script" uid="uid://csirgxeua6r68" path="res://scripts/win.gd" id="1_xjkgd"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l5ldj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_epfmt")
+}],
+"loop": 1,
+"name": &"win",
+"speed": 5.0
+}]
+
+[node name="Win" type="CanvasLayer" unique_id=601213236]
+script = ExtResource("1_xjkgd")
+cena_creditos = "uid://dwspj0i66mlfu"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1568017145]
+position = Vector2(402, 300.75)
+scale = Vector2(1, 0.9958124)
+sprite_frames = SubResource("SpriteFrames_l5ldj")
+animation = &"win"
