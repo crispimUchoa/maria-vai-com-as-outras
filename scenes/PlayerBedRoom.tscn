@@ -5496,14 +5496,6 @@ position = Vector2(20.842537, -6.729164)
 scale = Vector2(-1.6455241, 2.30162)
 polygon = PackedVector2Array(0, 0, 26.124054, -0.93170166, -31.665497, 56.898865)
 
-[node name="CamaMaria" type="Node2D" parent="." unique_id=1002446368]
-scale = Vector2(2.7199998, 4.680002)
-script = ExtResource("3_s8wwh")
-
-[node name="InteractionArea" parent="CamaMaria" unique_id=1935205722 instance=ExtResource("4_ah242")]
-position = Vector2(156.9853, 58.76065)
-scale = Vector2(1.2130207, -1.311294)
-
 [node name="Planta" type="Node2D" parent="." unique_id=1506017296]
 scale = Vector2(2.7199998, 4.680002)
 script = ExtResource("7_xf4uu")
@@ -5729,7 +5721,23 @@ position = Vector2(288, 336)
 scale = Vector2(0.1109143, 0.1109143)
 texture = ExtResource("19_ctdfa")
 
-[connection signal="interacted" from="CamaMaria/InteractionArea" to="CamaMaria" method="_on_interaction_area_interacted"]
+[node name="CamaMariaDormir" type="Node2D" parent="." unique_id=876354679]
+script = ExtResource("15_x6t05")
+max_act = 2
+needed_items = Dictionary[String, bool]({
+"Mochila": true
+})
+metadata/_custom_type_script = "uid://cd0ugccpnv6pd"
+
+[node name="CamaMaria" type="Node2D" parent="CamaMariaDormir" unique_id=1002446368]
+scale = Vector2(2.7199998, 4.680002)
+script = ExtResource("3_s8wwh")
+
+[node name="InteractionArea" parent="CamaMariaDormir/CamaMaria" unique_id=1935205722 instance=ExtResource("4_ah242")]
+position = Vector2(156.9853, 58.76065)
+scale = Vector2(1.2130207, -1.311294)
+
 [connection signal="interacted" from="Planta/InteractionArea" to="Planta" method="_on_interaction_area_interacted"]
 [connection signal="interacted" from="PreDefunta/CamaVovo/InteractionArea" to="PreDefunta/CamaVovo" method="_on_interaction_area_interacted"]
 [connection signal="interacted" from="AGEstantePreInvestigarPaiVo/Estante/InteractionArea" to="AGEstantePreInvestigarPaiVo/Estante" method="_on_interaction_area_interacted"]
+[connection signal="interacted" from="CamaMariaDormir/CamaMaria/InteractionArea" to="CamaMariaDormir/CamaMaria" method="_on_interaction_area_interacted"]
