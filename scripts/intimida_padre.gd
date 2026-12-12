@@ -25,5 +25,5 @@ func _on_interaction_area_interacted() -> void:
 		])
 	await DialogManager.dialog_finished
 	ProgressManager.set_act(ProgressManager.Act.VINGAR_FAMILIA)
-	ProgressManager.set_mission("Faça o que tem que ser feito")
+	ProgressManager.set_mission("Volte para o lugar onde tudo começou")
 	SceneManager.stop_cutscene()

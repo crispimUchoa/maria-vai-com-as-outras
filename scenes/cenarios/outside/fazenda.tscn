@@ -603,6 +603,7 @@ tile_map_data = PackedByteArray("AAACABEAAwAAAAMAAAAIABEAAwADAAAAAAAaABEAAwABAAE
 tile_set = ExtResource("1_bs0kv")
 
 [node name="Cercasfrente" parent="TileMap" unique_id=2005323705 instance=ExtResource("2_euamm")]
+process_mode = 4
 position = Vector2(494, 606)
 id_unico = "cercamatagal"
 

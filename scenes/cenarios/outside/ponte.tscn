@@ -60,6 +60,12 @@ id = "player"
 text = "Arrudear pela igreja não dá 10 minuto."
 metadata/_custom_type_script = "uid://bhsfxfnqm52hj"
 
+[sub_resource type="Resource" id="Resource_tpn6o"]
+script = ExtResource("7_41ssh")
+id = "player"
+text = "Droga! A casa do Jenebelso não é por aqui!"
+metadata/_custom_type_script = "uid://bhsfxfnqm52hj"
+
 [sub_resource type="Resource" id="Resource_x4hp6"]
 script = ExtResource("7_41ssh")
 id = "player"
@@ -198,7 +204,6 @@ scale = Vector2(3.28, 3.28)
 dialogs = Array[ExtResource("7_41ssh")]([SubResource("Resource_m1o2t"), SubResource("Resource_ofbop"), SubResource("Resource_kwgwp")])
 
 [node name="LobiPersegue" type="Node2D" parent="." unique_id=1689437159]
-visible = false
 y_sort_enabled = true
 position = Vector2(26, 6)
 script = ExtResource("2_5tiq0")
@@ -207,14 +212,15 @@ max_act = 10
 metadata/_custom_type_script = "uid://cd0ugccpnv6pd"
 
 [node name="lobisomem" parent="LobiPersegue" unique_id=1955558193 instance=ExtResource("12_tpn6o")]
-position = Vector2(362, 638)
+position = Vector2(375, 597)
 id_unico = "lobisomem_trilha"
 atacar_direto = true
 velocidade = 460.0
 
-[node name="InteractionArea" parent="LobiPersegue" unique_id=1098884301 instance=ExtResource("3_6qscw")]
-position = Vector2(374, 512)
-scale = Vector2(5.839814, 5.839814)
+[node name="DialogArea" parent="LobiPersegue" unique_id=1988256119 instance=ExtResource("11_iykme")]
+position = Vector2(372, 514)
+scale = Vector2(5.96, 5.96)
+dialogs = Array[ExtResource("7_41ssh")]([SubResource("Resource_tpn6o")])
 autoInteract = true
 auto_destroy = true
 is_checkpoint = true
@@ -222,6 +228,7 @@ spawn_id = "SpawnPonte"
 scene_file = "uid://b80dypf5m015j"
 
 [node name="AGAtaqueLobi" type="Node2D" parent="." unique_id=1780998544]
+visible = false
 y_sort_enabled = true
 script = ExtResource("2_5tiq0")
 min_act = 13

@@ -222,7 +222,7 @@ debug_color = Color(0.23541039, 0.6277717, 0.32674706, 0.41960785)
 [node name="PosNota" type="Node2D" parent="." unique_id=921146982]
 script = ExtResource("5_tx18u")
 min_act = 3
-max_act = 8
+max_act = 12
 metadata/_custom_type_script = "uid://cd0ugccpnv6pd"
 
 [node name="DialogArea" type="Area2D" parent="PosNota" unique_id=2094669822]
